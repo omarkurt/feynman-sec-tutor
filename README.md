@@ -8,11 +8,6 @@
   <em>If you can't explain it simply, you don't understand it yet.</em>
 </p>
 
-<p align="center">
-  <a href="https://skills.sh/omarkurt/feynman-sec-tutor"><img src="https://skills.sh/b/omarkurt/feynman-sec-tutor" alt="skills.sh installs"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT"></a>
-</p>
-
 An agent skill that teaches security with the **Feynman technique**. Give it any
 security input: a CVE, a payload, a PoC, code, a detection rule or a log line. It
 explains one concept in plain words. Then you explain it back, and it finds the
