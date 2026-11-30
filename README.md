@@ -13,15 +13,6 @@ security input: a CVE, a payload, a PoC, code, a detection rule or a log line. I
 explains one concept in plain words. Then you explain it back, and it finds the
 gaps that your jargon hides.
 
-<p align="center">
-  <a href="#install">Install</a> ·
-  <a href="#try-it">Try it</a> ·
-  <a href="#example-session">Example</a> ·
-  <a href="#what-you-can-give-it">Inputs</a> ·
-  <a href="#how-to-call-it">How to call it</a> ·
-  <a href="#commands">Commands</a>
-</p>
-
 ## Install
 
 ```bash
@@ -44,63 +35,34 @@ format. It runs nothing and does not depend on a model.
 ## Try it
 
 ```
-What does this payload do? '"><svg/onload=alert(1)>
 feynman this: SSRF
-Break this PoC down: <paste the script>
-Why is this request a problem? <paste the request and the response>
-Where is the bug in this function? <paste the code>
-What does this Nuclei template prove? <paste the template>
-What does this IAM policy allow? <paste the policy>
-What do these log lines prove? <paste the events or the timeline>
+What does this payload do? '"><svg/onload=alert(1)>
+What do these log lines prove? <paste the events>
 Let me explain CVE-2024-3094 and you find the gaps: <your explanation>
 ```
 
 ## Example session
 
-Shortened: `[...]` marks a cut. The first reply is the brief, the next replies are
-the loop.
-
 ```
-You:    What does this payload do? '"><svg/onload=alert(1)>
+You:    let me explain this payload: '"><svg/onload=alert(1)>
+        It breaks out of the attribute and gets XSS via the svg vector.
 
 Tutor:  Input: an attack artifact. Concept: what this exact string does.
 
-        In one sentence: if a page puts this text into its HTML unchanged, the
-        text closes the place it was in and adds an element that runs code when
-        it loads.
+        Jargon shield: "breaks out" and "vector" stand in for the steps.
 
-        Analogy: a clerk copies your name from a form into a contract. You write
-        a name that ends the name field and adds a new clause. Where it breaks:
-        a clerk can notice, a parser cannot.
+        Topic: '"><svg/onload=alert(1)>
+        context breakout      [████░░░░░░]  2/5  <- current focus
+        root cause and fix    not shown yet
+        open question: which character ends the attribute value? | attempts: 0
 
-        Part            What it is                         If you remove it
-        ' and "         close a quoted attribute value     fails inside value="..."
-        >               closes the open tag                the rest stays in the old tag
-        <svg/onload=    new element, code runs on load     no code runs
-        alert(1)        harmless proof that code ran       no proof
-
-        Root cause: the page puts user data into HTML and does not encode it, so
-        the browser cannot tell the developer's tags from the user's.
-
-        How to stop it: encode the output for its context. [...]
-
-        Check yourself: the page encodes only ". Does the payload still work in
-        <input value="HERE">?
-        Want to explain it back to me? I will find the gaps.
-
-You:    let me explain: it breaks out of the attribute and gets XSS via the svg
-        vector.
-
-Tutor:  "Breaks out" and "vector" stand in for the steps. Say it without those
-        two words: which character ends the attribute value?
+        Say it without those two words: which character ends the attribute value?
 
 You:    The " ends the value, then > ends the input tag. After that the browser
         reads <svg as a new tag, and onload runs when the tag is added.
 
-Tutor:  Topic: '"><svg/onload=alert(1)>
-        context breakout      [██████░░░░]  3/5  <- current focus
-        root cause and fix    not shown yet
-        open question: what does the page fail to do with your text? | attempts: 0
+Tutor:  context breakout      [██████░░░░]  3/5
+        root cause and fix    not shown yet  <- current focus
 
         You did not say why the page let those characters through. What does the
         page fail to do with your text before it puts it into the HTML?
@@ -130,21 +92,10 @@ full chain in one table first.
 The tutor reads code and payloads. It does not run them, and it does not adapt an
 exploit to a real target.
 
-## How to call it
+## How to use it
 
-- **Say "feynman"** with your input: `feynman this: <paste the input, or name a
-  concept>`. The tutor first asks if you want to try to explain before you read
-  its answer.
-- **Paste and ask** what the input does or how it works. The assistant loads the
-  skill on its own.
-- **Use the full command** `/feynman-sec-tutor <input>` when another skill starts
-  in its place. Other skills use the name "feynman" too, and a general tutor skill
-  can take "teach me" or "quiz me".
-
-Do not keep two copies of this skill in one agent (for example one in the skill
-folder and an older one that you uploaded).
-
-## Commands
+Say "feynman" with your input, or paste the input and ask what it does. Use
+`/feynman-sec-tutor <input>` if another skill starts in its place.
 
 | Command | What it does |
 |---|---|
@@ -157,9 +108,8 @@ folder and an older one that you uploaded).
 | `stop` | End the loop and show the map, the gaps and the save-state block |
 | `resume from:` | Paste a save-state block to continue in a new session |
 
-You do not need a command for the rest. Ask in your own words: "explain it to a
-manager", "ask me something harder", "show me the defender's side", "no technical
-terms".
+For the rest, ask in your own words: "explain it to a manager", "ask me something
+harder", "show me the defender's side".
 
 ## Influences
 
