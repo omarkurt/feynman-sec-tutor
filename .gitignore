@@ -1,3 +1,5 @@
 evals/
 TODO.md
 .DS_Store
+.agents/
+skills-lock.json
