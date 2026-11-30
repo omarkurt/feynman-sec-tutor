@@ -50,50 +50,22 @@ malware, forensics, incident response and threat intel.
 
 ## Install
 
-The skill follows the open [Agent Skills](https://agentskills.io) format. It is one
-Markdown file, `SKILL.md`, with no scripts, and it runs nothing. Each agent that
-reads this format can use it.
-
-**With the skills CLI (Claude Code, Codex, Gemini CLI, Cursor, OpenCode and others)**
-
 ```bash
 npx skills add omarkurt/feynman-sec-tutor
 ```
 
-The CLI finds the agents on your machine and asks where to install. Add `-g` to
-install for all projects, or name the agents: `-a codex -a gemini-cli`.
+The CLI finds the agents on your machine (Claude Code, Codex, Gemini CLI, Cursor,
+OpenCode and others) and asks where to install. Add `-g` to install for all
+projects.
 
-**By hand**
+By hand: copy the folder `skills/feynman-sec-tutor/` into the skill folder of your
+agent, for example `~/.claude/skills/`. The
+[skills CLI documentation](https://github.com/vercel-labs/skills/blob/main/docs/agents.md)
+lists the folder of each agent. For a chat app that takes a skill upload, zip the
+folder and upload it.
 
-Copy the folder `skills/feynman-sec-tutor/` into the skill folder of your agent:
-
-| Agent | Skill folder (all projects) |
-|---|---|
-| Claude Code | `~/.claude/skills/` |
-| Codex, Cline, Kimi Code CLI, Warp, Zed | `~/.agents/skills/` |
-| Gemini CLI | `~/.gemini/skills/` |
-| Cursor | `~/.cursor/skills/` |
-| OpenCode | `~/.config/opencode/skills/` |
-| GitHub Copilot | `~/.copilot/skills/` |
-| Windsurf | `~/.codeium/windsurf/skills/` |
-| Goose | `~/.config/goose/skills/` |
-
-```bash
-git clone https://github.com/omarkurt/feynman-sec-tutor.git
-mkdir -p ~/.claude/skills
-cp -r feynman-sec-tutor/skills/feynman-sec-tutor ~/.claude/skills/
-```
-
-For one project only, most agents read `.agents/skills/` in the project folder
-(Claude Code reads `.claude/skills/`). The folder list comes from the
-[skills CLI documentation](https://github.com/vercel-labs/skills/blob/main/docs/agents.md).
-
-**Chat apps that take a skill upload (for example claude.ai)**
-
-Zip the `skills/feynman-sec-tutor/` folder and upload it as a custom skill.
-
-The skill does not depend on a model. It works with the model that your agent
-runs. A larger model follows the rules more exactly than a small one.
+The skill is one Markdown file in the open [Agent Skills](https://agentskills.io)
+format. It runs nothing and does not depend on a model.
 
 ## Try it
 
