@@ -29,9 +29,6 @@ agent, for example `~/.claude/skills/`. The
 lists the folder of each agent. For a chat app that takes a skill upload, zip the
 folder and upload it.
 
-The skill is one Markdown file in the open [Agent Skills](https://agentskills.io)
-format. It runs nothing and does not depend on a model.
-
 ## Try it
 
 ```
