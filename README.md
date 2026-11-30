@@ -13,31 +13,10 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT"></a>
 </p>
 
-An agent skill (a set of instructions that an AI coding assistant loads on demand)
-that teaches security with the **Feynman technique**: you learn a thing when you
-explain it in plain words and find the place where your explanation breaks.
-
-Give it any security input: an idea, a finding, an attack artifact, code or
-configuration, a defense artifact, or evidence such as a log line. It explains one
-concept in plain words, then has you explain it back and finds the gaps your jargon
-was hiding.
-
-```mermaid
-flowchart LR
-    A[Security input] --> B[Pick one concept]
-    B --> C{What do you ask?}
-    C -->|one fact| D[Short answer]
-    C -->|how or why| E[Feynman brief]
-    C -->|let me explain| F[You explain from memory]
-    E -->|explain it back| F
-    F --> G[Tutor finds the gaps]
-    G --> H[You fill them and simplify]
-    H -->|next part| F
-    H --> I[Five sentences from memory, then practice in your lab]
-```
-
-Covers web/app, network, cloud, identity/AD, crypto, mobile, IoT, AI/LLM security,
-malware, forensics, incident response and threat intel.
+An agent skill that teaches security with the **Feynman technique**. Give it any
+security input: a CVE, a payload, a PoC, code, a detection rule or a log line. It
+explains one concept in plain words. Then you explain it back, and it finds the
+gaps that your jargon hides.
 
 <p align="center">
   <a href="#install">Install</a> ·
