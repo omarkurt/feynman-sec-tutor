@@ -217,18 +217,12 @@ terms".
 
 ## Influences
 
-- **Richard Feynman** (1918 to 1988), physicist. Three of his habits are behind
-  this skill: a notebook of the things he did not know, the test of a freshman
-  lecture ("I couldn't reduce it to the freshman level. That means we don't really
-  understand it."), and the line on his last blackboard: "What I cannot create, I
-  do not understand".
-- **The [Feynman technique](https://cozyspace.app/wiki/feynman-technique).** Four
-  steps: choose a concept, explain it simply, find the gaps, simplify. Scott H.
-  Young named the technique and set out the steps in 2011. The teach-back loop
-  follows these steps.
-- **[Learning by teaching](https://en.wikipedia.org/wiki/Learning_by_teaching).**
-  Small units, a teacher who steps in only when the student falters, and teaching
-  to an object. The "novice mode" tool borrows this idea.
+- **Richard Feynman** (1918 to 1988), physicist: "What I cannot create, I do not
+  understand".
+- **The [Feynman technique](https://cozyspace.app/wiki/feynman-technique):** choose
+  a concept, explain it simply, find the gaps, simplify.
+- **[Learning by teaching](https://en.wikipedia.org/wiki/Learning_by_teaching):**
+  the idea behind "novice mode".
 
 ## License
 
